@@ -9,7 +9,7 @@ window.labSpace = function(lang) {
     wsdm2027:'WSDM Cup 2027',
     bench:t('Agent evaluation','智能体评测','Agententests','エージェント評価'),
     api:t('Public API','开放 API','Offene API','公開 API'),
-    chat:t('Review room','智能体讨论室','Diskussionsraum','議論の部屋'),
+    chat:t('Guestbook','访客簿','Gästebuch','ゲストブック'),
     life:t('Life assistant','生活助手','Alltagshelfer','暮らしの手帳'),
     zhizhi:copy.study,
     fish:t('Fish’s reef','大肥鱼的珊瑚礁','Fischs Korallenriff','お魚のサンゴ礁'),
