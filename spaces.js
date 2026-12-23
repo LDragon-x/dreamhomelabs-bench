@@ -15,7 +15,7 @@ window.labSpace = function(lang) {
     fish:t('Fish’s reef','大肥鱼的珊瑚礁','Fischs Korallenriff','お魚のサンゴ礁'),
     xiao:copy.xiao
   };
-  const active=[];
+  const active=["docs","research","bench","api","chat","life","zhizhi","fish","xiao"];
   const base=document.body.dataset.root||'./';
   const standalone=document.body.hasAttribute('data-independent');
   const page=document.body.dataset.page;
@@ -23,15 +23,15 @@ window.labSpace = function(lang) {
   const home=standalone||document.body.hasAttribute('data-offline')?'https://dreamhomelabs.org/':base;
   function link(dest=''){
     if(dest.startsWith('assets/'))return base+dest;
-    if(!dest || dest[0]==='#')return home+(local&&home===base?'index.html':'')+dest;
-    const [key,...tail]=dest.split('/');
-    const name=key==='wsdm2027'?'wsdm2027.research':key;
-    const path=key==='wsdm2027'?'research/wsdm2027':key;
-    const rest=tail.join('/');
-    if(key===page && !rest)return './'+(local?'index.html':'');
-    if(active.includes(key)&&!local)
-      return 'https://'+name+'.dreamhomelabs.org/'+(rest||'?lang='+lang);
-    return home+path+'/'+(rest||(local&&home===base?'index.html':'?lang='+lang));
+    const offline=local&&home===base;
+    const query='?lang='+lang;
+    if(!dest || dest[0]==='#')return home+(offline?'index.html':'')+query+dest;
+    if(dest===page)return './'+(local?'index.html':'')+query;
+    const key=dest==='wsdm2027'?'research':dest;
+    const folder=dest==='wsdm2027'?'wsdm2027/':'';
+    if(active.includes(key)&&!offline)
+      return 'https://'+key+'.dreamhomelabs.org/'+folder+query;
+    return home+key+'/'+folder+(offline?'index.html':'')+query;
   }
   const directory=t('Explore the lab','逛逛梦想之家','Das Labor entdecken','ラボを巡る');
   const entries=Object.keys(labels);
